@@ -20,7 +20,7 @@ moveAndFollow ws =
   windows (W.shift ws)
 
 -- ------- startup hook -------
-myStartupHook = do
+myStartupHook =
   mapM_
     spawnOnce
     [ -- lock xss cmd

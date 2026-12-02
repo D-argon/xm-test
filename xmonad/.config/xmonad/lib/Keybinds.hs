@@ -2,7 +2,6 @@ module Keybinds where
 
 -- local
 import Appearance (myXPConfig, gsXPConfig)
-import Applications
 import Layouts
 import Utilities
 --
@@ -101,24 +100,41 @@ windowKeybinds =
     ("M-S-g", cycleGeometry)
   ]
 
+-- print screen FULL
+printScreen :: String
+printScreen =
+	"scrot -f ~/Documents/Pictures/Screenshots/%F-%H%M%S.png"
+
+-- print screen to clipboard
+xclipPrint :: String
+xclipPrint = 
+	"scrot -s -e 'xclip -selection clipboard -t image/png -i $f' -f /var/tmp/%F-%H%M%S.png"
+
+-- print screen to clipboard, display on vimiv (kind of like making a sticky note)
+stickyPrint :: String
+stickyPrint =
+	"scrot -s -f -e 'xclip -selection clipboard -t image/png -i \"$f\"; vimiv \"$f\"' /var/tmp/%F-%H%M%S.png"
+
+-- screen lock
+lockCmd :: String
+lockCmd =
+    "i3lock -c 00000022 --verif-font=Unifont --wrong-font=Unifont --ring-color ffffff20 --inside-color 00000000 --line-color 00000000 --keyhl-color ffffffaa"
 
 utilityKeybinds =
   [ 
     -- shell prompts
-    ("M-S-p", passPrompt myXPConfig)
-    ,  ("M-p", shellPrompt myXPConfig)
-    -- change keyboard layout
-    , ("C-<Space>", keyboardLayoutPrompt),
+    ("M-S-p", passPrompt myXPConfig),
+    ("M-p", shellPrompt myXPConfig),
     -- toggle layouts
-     ("M-S-f", sendMessage TL.ToggleLayout),
+    ("M-S-f", sendMessage TL.ToggleLayout),
     -- screenshot
-    ("<Print>", execPrint),
-    ("S-<Print>", execXclipPrint),
-    ("C-S-<Print>", execStickyPrint),
+    ("<Print>", spawn printScreen),
+    ("S-<Print>", spawn xclipPrint),
+    ("C-S-<Print>", spawn stickyPrint),
 
     -- screen lock
-    ("<XF86ScreenSaver>", execLock),
-    ("M-S-C-s", execLock),
+    ("<XF86ScreenSaver>", spawn lockCmd),
+    ("M-S-C-s", spawn lockCmd),
 
     -- audio
     ("<XF86AudioLowerVolume>", spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 20%-"),
@@ -126,13 +142,18 @@ utilityKeybinds =
     ("<XF86AudioMute>", spawn "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")
   ]
 
+-- mic loopback 
+micLoopback :: String
+micLoopback =
+    "sh -c 'ID=$(pactl list short modules | grep module-loopback | cut -f1 | head -n1); [ -n \"$ID\" ] && pactl unload-module \"$ID\" || pactl load-module module-loopback latency_msec=1'"
+
 tempKeybinds =
   [ 
     -- toggle mic feedback
-    ("M-C-m", execMicLoopback),
+    ("M-C-m", spawn micLoopback),
 
     -- debug window test
-    ("M-C-d", execStatusWindow)
+    ("M-C-d", spawn "$HOME/.config/xmonad/status-window")
   ]
 
 

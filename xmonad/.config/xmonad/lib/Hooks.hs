@@ -20,15 +20,15 @@ moveAndFollow ws =
   windows (W.shift ws)
 
 -- ------- startup hook -------
-myStartupHook = do
-  spawnOnce "redshift -r -l manual"
+myStartupHook =
   mapM_
     spawnOnce
     [ -- lock xss cmd
       "xss-lock 'i3lock -c 00000022 --verif-font=Unifont --wrong-font=Unifont --ring-color ffffff20 --inside-color 00000000 --line-color 00000000 --keyhl-color ffffffaa'",
       "pkill picom ; picom --backend glx --fading --fade-delta 2 --config $HOME/.config/picom/picom-config",
-
+	  "setxkbmap -layout us,br -variant ',thinkpad' -option grp:ctrl_space_toggle",
       "xrdb -merge $HOME/.Xresources"
+	  "redshift -r -l manual"
     ]
 
 --  -------  manage hook ------

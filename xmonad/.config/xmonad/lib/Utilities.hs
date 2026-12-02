@@ -132,17 +132,6 @@ myWindowGSConfig =
       gs_colorizer = myWindowColorizer
     }
 
--- keyboard layout toggle prompt
-keyboardLayoutPrompt :: X ()
-keyboardLayoutPrompt =
-  inputPrompt myXPConfig "keyboard layout (us/br)"
-    ?+ \case
-      "us" ->
-        spawn "setxkbmap -layout us"
-      "br" ->
-        spawn "setxkbmap -layout br -variant thinkpad"
-      _ -> return ()
-
 -- debug utility (WIP)
 myDebugLog :: X ()
 myDebugLog =

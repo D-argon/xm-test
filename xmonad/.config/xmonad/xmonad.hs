@@ -1,5 +1,4 @@
 import Appearance
-import Applications
 import Hooks
 import Keybinds
 import Layouts
